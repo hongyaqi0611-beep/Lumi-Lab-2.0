@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi Lab · Strategic Intelligence & Warm Consultation</title>
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --bg-card: #fffcf8;
+      --bg-soft: #f7efe5;
+      --primary: #b8956a;
+      --primary-dark: #8f6f4a;
+      --accent: #e8c9a0;
+      --accent-soft: #f3e4cf;
+      --text: #3a332d;
+      --text-light: #7a7068;
+      --border: #ece2d5;
+      --shadow-sm: 0 2px 12px rgba(143,111,74,0.06);
+      --shadow: 0 6px 28px rgba(143,111,74,0.10);
+      --shadow-book: 0 8px 24px rgba(60,45,30,0.28);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-serif: "Georgia","Times New Roman",serif;
+      --font-sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --fs-body: clamp(0.95rem,0.9rem+0.25vw,1.08rem);
+      --fs-small: clamp(0.8rem,0.76rem+0.2vw,0.9rem);
+      --fs-xs: clamp(0.7rem,0.66rem+0.15vw,0.78rem);
+      --fs-logo: clamp(2rem, 1.5rem + 2vw, 3.2rem);
+      --fs-slogan: clamp(0.72rem,0.68rem+0.2vw,0.85rem);
+      --fs-h2: clamp(1.15rem,1rem+0.8vw,1.45rem);
+      --fs-h3: clamp(1rem,0.95rem+0.4vw,1.15rem);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{font-family:var(--font-serif);font-size:var(--fs-body);background:var(--bg);color:var(--text);line-height:1.75;min-height:100vh}
+    .container{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 80px}
+
+    /* ===== Hero ===== */
+    .hero{text-align:center;padding:clamp(36px,7vw,64px) 0 clamp(18px,3.5vw,28px)}
+    .hero .logo{
+      font-size:var(--fs-logo);
+      letter-spacing:0.02em;
+      color:var(--primary-dark);
+      font-weight:400;
+      line-height:1.1;
+      text-shadow:0 2px 12px rgba(184,149,106,0.12);
+      display:block;
+    }
+    .hero .logo-en{
+      font-family:var(--font-sans);
+      font-size:var(--fs-slogan);
+      letter-spacing:0.34em;
+      color:var(--text-light);
+      margin-top:12px;
+      text-transform:uppercase;
+    }
+    .hero .tagline{
+      margin-top:12px;
+      font-size:var(--fs-slogan);
+      color:var(--primary);
+      letter-spacing:0.16em;
+      font-family:var(--font-sans);
+    }
+    .hero .divider{
+      margin:20px auto 0;
+      width:120px;height:1px;
+      background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    }
+    .hero .signature{
+      margin-top:14px;
+      font-family:var(--font-sans);
+      font-size:var(--fs-small);
+      color:var(--text-light);
+      letter-spacing:0.04em;
+      line-height:1.7;
+    }
+    .hero .signature .sig-name{
+      color:var(--primary-dark);
+      font-weight:600;
+      letter-spacing:0.06em;
+    }
+    .hero .signature .sig-role{
+      display:block;
+      font-size:var(--fs-xs);
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      opacity:0.85;
+      margin-top:2px;
+    }
+    .hero .signature .sig-mail{
+      display:inline-block;
+      margin-top:4px;
+      color:var(--primary-dark);
+      text-decoration:none;
+      border-bottom:1px solid var(--accent);
+      transition:opacity 0.2s;
+    }
+    .hero .signature .sig-mail:hover{opacity:0.7}
+
+    /* Cards */
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(22px,4vw,38px);margin-bottom:clamp(18px,3vw,28px);box-shadow:var(--shadow-sm);transition:box-shadow 0.3s}
+    .card:hover{box-shadow:var(--shadow)}
+    .card-title{font-size:var(--fs-h2);font-weight:600;color:var(--primary-dark);margin-bottom:6px;letter-spacing:0.02em;line-height:1.4}
+    .card-subtitle{font-size:var(--fs-small);color:var(--text-light);font-family:var(--font-sans);margin-bottom:clamp(16px,3vw,24px);line-height:1.6}
+
+    /* Consultation form */
+    .consult-card{border:2px solid var(--accent);position:relative}
+    .consult-card::before{content:"CORE SERVICE";position:absolute;top:-11px;left:24px;background:var(--accent);color:#fff;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.18em;padding:3px 12px;border-radius:10px;font-weight:700}
+    .form-group{margin-bottom:22px}
+    .form-label{display:block;font-size:var(--fs-small);color:var(--text);margin-bottom:8px;font-weight:600;font-family:var(--font-sans);line-height:1.5}
+    .form-hint{font-size:var(--fs-xs);color:var(--text-light);font-family:var(--font-sans);margin-bottom:8px;display:block;font-weight:400}
+    .form-input,.form-select,.form-textarea{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--fs-body);color:var(--text);background:#fff;transition:border-color 0.25s,box-shadow 0.25s;outline:none;-webkit-appearance:none;appearance:none}
+    .form-textarea{min-height:100px;resize:vertical;line-height:1.6}
+    .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238f6f4a' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(184,149,106,0.15)}
+    .char-count{text-align:right;font-size:0.78rem;color:var(--text-light);font-family:var(--font-sans);margin-top:4px}
+    .example-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .example-tag{font-size:0.78rem;font-family:var(--font-sans);padding:6px 14px;border-radius:20px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-light);cursor:pointer;transition:all 0.2s;white-space:nowrap}
+    .example-tag:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr}}
+    .btn-primary{display:inline-block;width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--fs-body);font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:opacity 0.25s,transform 0.15s,box-shadow 0.25s;margin-top:8px;box-shadow:0 4px 16px rgba(143,111,74,0.2)}
+    .btn-primary:hover{opacity:0.92;transform:translateY(-1px);box-shadow:0 6px 22px rgba(143,111,74,0.28)}
+    .btn-primary:active{transform:translateY(0)}
+
+    /* Report */
+    .report{display:none}
+    .report.visible{display:block;animation:fadeUp 0.6s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .report-greeting{font-size:var(--fs-body);color:var(--text-light);margin-bottom:4px}
+    .report-greeting strong{color:var(--primary-dark)}
+    .report-meta{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--text-light);display:flex;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--border);margin:18px 0 24px;letter-spacing:0.03em}
+    .report-section{margin-bottom:24px}
+    .report-section h3{font-size:var(--fs-h3);color:var(--primary-dark);margin-bottom:10px;display:flex;align-items:center;gap:10px;line-height:1.4}
+    .report-section h3 .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:0.8rem;font-family:var(--font-sans);flex-shrink:0;font-weight:700}
+    .report-section p{font-size:var(--fs-body);color:var(--text);margin-bottom:10px}
+    .blueprint-box{background:var(--bg-soft);border-radius:var(--radius-sm);padding:clamp(18px,3vw,26px);margin:16px 0;border-left:4px solid var(--accent)}
+    .blueprint-box .bp-label{font-family:var(--font-sans);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:0.12em;color:var(--primary-dark);margin-bottom:8px;font-weight:600}
+    .blueprint-box .bp-content{font-size:var(--fs-body);line-height:1.75}
+    .action-list{list-style:none;counter-reset:action}
+    .action-list li{counter-increment:action;position:relative;padding:16px 0 16px 48px;border-bottom:1px dashed var(--border);font-size:var(--fs-body);line-height:1.7}
+    .action-list li:last-child{border-bottom:none}
+    .action-list li::before{content:counter(action);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--bg-soft);border:1.5px solid var(--primary);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-family:var(--font-sans);font-weight:700}
+    .action-list li .action-today{display:inline-block;font-family:var(--font-sans);font-size:var(--fs-xs);background:var(--accent-soft);color:var(--primary-dark);padding:2px 10px;border-radius:10px;margin-top:6px;font-weight:600}
+    .quote-box{text-align:center;padding:clamp(22px,4vw,30px) 20px;background:var(--bg-soft);border-radius:var(--radius-sm);margin:24px 0}
+    .quote-box .quote-text{font-size:clamp(1rem,0.95rem+0.4vw,1.12rem);color:var(--primary-dark);font-style:italic;line-height:1.9}
+    .quote-box .quote-author{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--text-light);margin-top:10px;letter-spacing:0.12em}
+
+    /* MBTI & Tarot */
+    .mbti-result{padding:18px 20px;background:var(--bg-soft);border-radius:var(--radius-sm);font-size:var(--fs-body);color:var(--text);display:none;line-height:1.8}
+    .mbti-result.visible{display:block;animation:fadeUp 0.4s ease}
+    .mbti-placeholder{font-size:var(--fs-small);color:var(--text-light);font-style:italic;line-height:1.8}
+    .tarot-area{text-align:center}
+    .tarot-card{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(140px,40vw,170px);height:clamp(200px,56vw,240px);border-radius:var(--radius-sm);background:linear-gradient(160deg,#2a2440,#1a1628);color:#e8d9b8;cursor:pointer;transition:transform 0.35s,box-shadow 0.35s;box-shadow:0 6px 20px rgba(42,36,64,0.25);position:relative;overflow:hidden;user-select:none;margin:0 auto}
+    .tarot-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 12px 32px rgba(42,36,64,0.35)}
+    .tarot-card .tarot-back{font-size:2.6rem;opacity:0.85}
+    .tarot-card .tarot-hint{font-family:var(--font-sans);font-size:0.72rem;margin-top:14px;letter-spacing:0.15em;opacity:0.65}
+    .tarot-card.flipped{background:linear-gradient(160deg,#fffcf8,#f5ece0);color:var(--text);box-shadow:0 6px 24px rgba(184,149,106,0.3);border:1.5px solid var(--accent)}
+    .tarot-card.flipped .tarot-back,.tarot-card.flipped .tarot-hint{display:none}
+    .tarot-face{display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+    .tarot-card.flipped .tarot-face{display:flex}
+    .tarot-face .tarot-name{font-size:var(--fs-h3);font-weight:600;color:var(--primary-dark);margin-top:8px}
+    .tarot-face .tarot-symbol{font-size:2.8rem}
+    .tarot-meanings{margin-top:24px;font-size:var(--fs-body);color:var(--text);max-width:520px;margin-left:auto;margin-right:auto;text-align:left;display:none;line-height:1.8}
+    .tarot-meanings.visible{display:block;animation:fadeUp 0.5s ease}
+    .tarot-meanings .meaning-label{font-weight:600;color:var(--primary-dark);display:block;margin-bottom:6px;font-family:var(--font-sans);font-size:var(--fs-small)}
+
+    /* Intel grid */
+    .intel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .intel-item{padding:clamp(16px,3vw,22px);background:var(--bg-soft);border-radius:var(--radius-sm);border:1px solid var(--border);transition:border-color 0.25s,transform 0.2s,box-shadow 0.25s}
+    .intel-item:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+    .intel-item .intel-name{font-size:var(--fs-h3);font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.4}
+    .intel-item .intel-desc{font-family:var(--font-sans);font-size:var(--fs-small);color:var(--text-light);line-height:1.65}
+    .intel-badge{display:inline-block;font-family:var(--font-sans);font-size:0.62rem;padding:2px 8px;border-radius:10px;background:var(--accent);color:#fff;margin-left:6px;vertical-align:middle;letter-spacing:0.05em;font-weight:600}
+
+    /* Magazine main cover */
+    .magazine-cover{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:clamp(18px,3vw,28px);background:linear-gradient(135deg,#2a2420 0%,#3d332b 60%,#4a3f35 100%);min-height:clamp(240px,44vw,340px);display:flex;align-items:flex-end;box-shadow:var(--shadow);cursor:pointer;transition:transform 0.3s}
+    .magazine-cover:hover{transform:scale(1.005)}
+    .magazine-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(26,22,18,0.92) 100%);pointer-events:none}
+    .mag-cover-content{position:relative;z-index:2;padding:clamp(24px,4vw,44px);color:#fffcf8;width:100%}
+    .mag-issue{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:0.3em;text-transform:uppercase;opacity:0.7;margin-bottom:10px}
+    .mag-headline{font-size:clamp(1.3rem,1rem+1.8vw,2.2rem);line-height:1.3;margin-bottom:10px;font-weight:400;max-width:700px}
+    .mag-sub{font-family:var(--font-sans);font-size:var(--fs-small);opacity:0.75;max-width:560px;line-height:1.6}
+    .mag-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .mag-tag{font-family:var(--font-sans);font-size:var(--fs-xs);padding:4px 12px;border-radius:20px;background:rgba(232,201,160,0.2);border:1px solid rgba(232,201,160,0.35);color:var(--accent);letter-spacing:0.05em}
+
+    /* Magazine Rack (6 Items) */
+    .mag-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .mag-thumb{display:flex;align-items:stretch;gap:0;border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-soft);border:1px solid var(--border);cursor:pointer;transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;text-decoration:none;color:inherit;min-height:160px}
+    .mag-thumb:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent)}
+    
+    /* Image wrapper ensuring covers appear properly */
+    .mag-thumb .mag-thumb-cover{
+      flex:0 0 115px;
+      position:relative;
+      background:#ddd0be; /* Fallback color */
+      overflow:hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mag-thumb .mag-thumb-cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:transform 0.4s;
+    }
+    .mag-thumb:hover .mag-thumb-cover img{transform:scale(1.06)}
+    .mag-thumb .mag-thumb-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgba(0,0,0,0.15));pointer-events:none}
+    
+    .mag-thumb .mag-thumb-body{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:center}
+    .mag-thumb .mag-thumb-title{font-size:var(--fs-small);font-weight:600;color:var(--text);line-height:1.4;font-family:var(--font-sans)}
+    .mag-thumb .mag-thumb-issue{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--text-light);margin-top:5px;letter-spacing:0.04em}
+    .mag-thumb .mag-thumb-cta{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--primary-dark);margin-top:10px;font-weight:600}
+
+    /* Trends */
+    .trend-list{list-style:none}
+    .trend-list li{padding:16px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+    .trend-list li:last-child{border-bottom:none}
+    .trend-icon{font-size:1.3rem;flex-shrink:0;width:32px;text-align:center}
+    .trend-body{flex:1}
+    .trend-body .trend-title{font-size:var(--fs-h3);font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.4}
+    .trend-body .trend-desc{font-size:var(--fs-small);color:var(--text-light);font-family:var(--font-sans);line-height:1.65}
+    .trend-body .trend-tag{display:inline-block;font-family:var(--font-sans);font-size:0.68rem;padding:2px 10px;border-radius:10px;background:var(--accent-soft);color:var(--primary-dark);margin-top:6px;letter-spacing:0.04em;font-weight:600}
+
+    /* Case studies */
+    .case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .case-card{padding:clamp(18px,3vw,24px);background:var(--bg-soft);border-radius:var(--radius-sm);border-left:3px solid var(--accent);transition:transform 0.2s,box-shadow 0.25s}
+    .case-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+    .case-card .case-brand{font-size:var(--fs-h3);font-weight:600;color:var(--primary-dark);margin-bottom:6px;font-family:var(--font-sans);letter-spacing:0.03em}
+    .case-card .case-insight{font-size:var(--fs-small);color:var(--text);line-height:1.7}
+    .case-card .case-takeaway{font-size:var(--fs-small);color:var(--text-light);margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-family:var(--font-sans);line-height:1.6}
+    .case-card .case-takeaway strong{color:var(--primary-dark)}
+    .case-card .case-link{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--primary-dark);margin-top:8px;display:inline-block;text-decoration:none;border-bottom:1px solid var(--accent);transition:opacity 0.2s}
+    .case-card .case-link:hover{opacity:0.7}
+
+    /* DB table */
+    .db-table{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-size:var(--fs-small)}
+    .db-table thead th{text-align:left;padding:12px 10px;border-bottom:2px solid var(--accent);color:var(--primary-dark);font-weight:600;font-size:0.8rem;letter-spacing:0.04em;text-transform:uppercase}
+    .db-table tbody td{padding:14px 10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.6}
+    .db-table tbody tr:hover{background:var(--bg-soft)}
+    .db-table .db-metric{font-weight:600;color:var(--primary-dark);white-space:nowrap}
+
+    /* Bios */
+    .bio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .bio-card{padding:clamp(16px,3vw,22px);background:var(--bg-soft);border-radius:var(--radius-sm);border:1px solid var(--border)}
+    .bio-card .bio-name{font-size:var(--fs-h3);font-weight:600;color:var(--primary-dark);margin-bottom:4px;font-family:var(--font-sans)}
+    .bio-card .bio-role{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--text-light);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em}
+    .bio-card .bio-desc{font-size:var(--fs-small);color:var(--text);line-height:1.65}
+    .bio-card .bio-link{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--primary-dark);margin-top:8px;display:inline-block;text-decoration:none;border-bottom:1px solid var(--accent)}
+
+    /* Inspiration Library shelf */
+    .shelf-wrap{background:linear-gradient(180deg,#5a4230 0%,#6b4f35 100%);border-radius:var(--radius);padding:clamp(20px,4vw,34px) clamp(14px,3vw,26px) 0;box-shadow:inset 0 -30px 60px rgba(0,0,0,0.25),var(--shadow);overflow:hidden}
+    .shelf-row{display:flex;align-items:flex-end;gap:clamp(10px,2vw,18px);padding:0 4px 18px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+    .shelf-row::-webkit-scrollbar{height:8px}
+    .shelf-row::-webkit-scrollbar-thumb{background:var(--accent);border-radius:8px}
+    .shelf-row::-webkit-scrollbar-track{background:rgba(255,255,255,0.08);border-radius:8px}
+    .book{flex:0 0 auto;width:clamp(96px,22vw,128px);text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;transition:transform 0.3s cubic-bezier(.2,.9,.3,1.2);position:relative}
+    .book:hover{transform:translateY(-14px) rotate(-1.5deg)}
+    .book-cover{width:100%;aspect-ratio:2/3;border-radius:4px 6px 6px 4px;overflow:hidden;box-shadow:var(--shadow-book);position:relative;background:var(--bg-soft);border-left:5px solid rgba(0,0,0,0.28)}
+    .book-cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .book-cover::after{content:'';position:absolute;top:0;left:0;width:12px;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.22),transparent);pointer-events:none}
+    .book-title{font-family:var(--font-sans);font-size:0.68rem;color:#fff8ee;text-align:center;margin-top:8px;line-height:1.35;max-width:100%;opacity:0.92;text-shadow:0 1px 3px rgba(0,0,0,0.4)}
+    .shelf-plank{height:16px;background:linear-gradient(180deg,#8a6746,#5a4230 60%,#3f2d1e);border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,0.35);margin:0 -8px}
+    .shelf-label{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);text-align:center;padding:14px 0 20px;opacity:0.85}
+
+    /* Footer */
+    .footer{text-align:center;padding:48px 0 24px;color:var(--text-light)}
+    .footer .footer-logo{font-size:var(--fs-body);color:var(--primary-dark);letter-spacing:0.06em;font-weight:600}
+    .footer .footer-en{font-family:var(--font-sans);font-size:0.75rem;letter-spacing:0.2em;margin-top:8px;opacity:0.7}
+    .footer .footer-owner{font-family:var(--font-sans);font-size:var(--fs-small);margin-top:18px;letter-spacing:0.04em}
+    .footer .footer-owner .owner-name{color:var(--primary-dark);font-weight:600;letter-spacing:0.06em}
+    .footer .footer-owner .owner-role{display:block;font-size:var(--fs-xs);letter-spacing:0.16em;text-transform:uppercase;color:var(--text-light);margin-top:2px}
+    .footer .footer-owner .owner-mail{display:inline-block;margin-top:8px;color:var(--primary-dark);text-decoration:none;border-bottom:1px solid var(--accent);transition:opacity 0.2s}
+    .footer .footer-owner .owner-mail:hover{opacity:0.7}
+    .footer .footer-copy{font-family:var(--font-sans);font-size:var(--fs-xs);margin-top:18px;opacity:0.65;letter-spacing:0.04em}
+
+    @media(max-width:600px){
+      .report-meta{gap:8px;font-size:0.72rem}
+      .action-list li{padding-left:42px}
+      .db-table{font-size:0.76rem}
+      .db-table thead th,.db-table tbody td{padding:10px 6px}
+      .example-tag{font-size:0.72rem;padding:5px 10px}
+      .mag-thumb .mag-thumb-cover{flex:0 0 96px}
+    }
+    @media(min-width:1024px){.intel-grid{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="logo">Lumi Lab</div>
+    <div class="logo-en">Strategic Intelligence & Warm Consultation</div>
+    <div class="tagline">✦ Warm · Professional · Actionable ✦</div>
+    <div class="divider"></div>
+    <div class="signature">
+      Founded &amp; led by <span class="sig-name">Tracy Hong</span>
+      <span class="sig-role">Strategy &amp; Brand Consultation</span>
+      <a class="sig-mail" href="mailto:hongyaqi0611@gmail.com">hongyaqi0611@gmail.com</a>
+    </div>
+  </header>
+
+  <!-- ============ CORE SERVICE: Deep Consultation ============ -->
+  <div class="card consult-card" id="formCard">
+    <div class="card-title">✦ Deep Consultation · Get Your Custom Blueprint</div>
+    <div class="card-subtitle">
+      Everything in your report is derived from what you enter below — your industry, model, stage, scale, market, and the specific pain you name.
+      No generic templates. The more precise you are, the more precise your blueprint.
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="brandInput">1. Brand / business name <span style="font-weight:400;color:var(--text-light);">(required)</span></label>
+      <input type="text" id="brandInput" class="form-input" maxlength="60" placeholder="e.g., Verdant Thread, Roast & Co..." />
+      <div class="char-count"><span id="charCount">0</span> / 60</div>
+      <div class="example-tags">
+        <span class="example-tag">Verdant Thread</span>
+        <span class="example-tag">Roast & Co</span>
+        <span class="example-tag">Clarity AI</span>
+        <span class="example-tag">PawBox</span>
+        <span class="example-tag">Stillpoint</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="industrySelect">2. Industry / category <span style="font-weight:400;color:var(--text-light);">(required)</span></label>
+        <select id="industrySelect" class="form-select">
+          <option value="">Select industry</option>
+          <option value="fashion">Fashion & Apparel</option>
+          <option value="food">Food & Beverage</option>
+          <option value="beauty">Beauty & Personal Care</option>
+          <option value="tech">Technology / SaaS</option>
+          <option value="health">Health & Wellness</option>
+          <option value="pet">Pet Products & Services</option>
+          <option value="home">Home & Living</option>
+          <option value="education">Education & EdTech</option>
+          <option value="finance">Finance & FinTech</option>
+          <option value="services">Professional Services</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="modelSelect">3. Business model <span style="font-weight:400;color:var(--text-light);">(required)</span></label>
+        <select id="modelSelect" class="form-select">
+          <option value="">Select model</option>
+          <option value="dtc">DTC / E-commerce</option>
+          <option value="b2b">B2B / SaaS</option>
+          <option value="marketplace">Marketplace</option>
+          <option value="service">Service / Consulting</option>
+          <option value="subscription">Subscription</option>
+          <option value="retail">Physical Retail</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="stageSelect">4. Current stage <span style="font-weight:400;color:var(--text-light);">(required)</span></label>
+        <select id="stageSelect" class="form-select">
+          <option value="">Select stage</option>
+          <option value="idea">Idea / Pre-launch</option>
+          <option value="early">Early traction (&lt;$100K revenue)</option>
+          <option value="growth">Growth ($100K–$1M)</option>
+          <option value="scale">Scaling ($1M–$10M)</option>
+          <option value="mature">Mature ($10M+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="sizeSelect">5. Team size</label>
+        <select id="sizeSelect" class="form-select">
+          <option value="">Select size</option>
+          <option value="solo">Solo founder</option>
+          <option value="small">2–10 people</option>
+          <option value="mid">11–50 people</option>
+          <option value="large">51+ people</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="geoSelect">6. Primary market</label>
+        <select id="geoSelect" class="form-select">
+          <option value="">Select region</option>
+          <option value="us">United States</option>
+          <option value="eu">Europe</option>
+          <option value="apac">Asia-Pacific</option>
+          <option value="latam">Latin America</option>
+          <option value="global">Global / Multiple</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="painSelect">7. Your single biggest pain point <span style="font-weight:400;color:var(--text-light);">(required)</span></label>
+        <select id="painSelect" class="form-select">
+          <option value="">Select primary pain</option>
+          <option value="conversion">Traffic exists, but conversion is weak</option>
+          <option value="cac">Acquisition costs keep rising</option>
+          <option value="retention">Customers buy once, then disappear</option>
+          <option value="positioning">We don't know who to target or how to stand out</option>
+          <option value="pricing">Pricing feels wrong — too low or too high</option>
+          <option value="capacity">Team is stretched thin; execution is slow</option>
+          <option value="channel">We don't know which channel to prioritize</option>
+          <option value="product">Product-market fit is still unclear</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="painDetailInput">8. Describe the pain in your own words <span style="font-weight:400;color:var(--text-light);">(required — this drives your diagnosis)</span></label>
+      <textarea id="painDetailInput" class="form-textarea" placeholder="Be specific. Examples: 'We get 40K monthly visitors but only 0.4% convert; cart abandonment is 82%.' / 'Our CAC doubled in six months and we can't tell which channel is worth keeping.' / 'Our best customers are 35–45 women, but our ads target 25–34.'"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="mbtiSelect">9. Your MBTI type (optional)</label>
+      <select id="mbtiSelect" class="form-select">
+        <option value="">Not sure / Skip</option>
+        <option value="INTJ">INTJ — Architect</option>
+        <option value="INTP">INTP — Logician</option>
+        <option value="ENTJ">ENTJ — Commander</option>
+        <option value="ENTP">ENTP — Debater</option>
+        <option value="INFJ">INFJ — Advocate</option>
+        <option value="INFP">INFP — Mediator</option>
+        <option value="ENFJ">ENFJ — Protagonist</option>
+        <option value="ENFP">ENFP — Campaigner</option>
+        <option value="ISTJ">ISTJ — Logistician</option>
+        <option value="ISFJ">ISFJ — Defender</option>
+        <option value="ESTJ">ESTJ — Executive</option>
+        <option value="ESFJ">ESFJ — Consul</option>
+        <option value="ISTP">ISTP — Virtuoso</option>
+        <option value="ISFP">ISFP — Adventurer</option>
+        <option value="ESTP">ESTP — Entrepreneur</option>
+        <option value="ESFP">ESFP — Entertainer</option>
+      </select>
+    </div>
+
+    <button class="btn-primary" id="generateBtn">✦ Generate My Custom Blueprint ✦</button>
+  </div>
+
+  <!-- ============ REPORT ============ -->
+  <div class="report" id="reportArea">
+    <div class="card">
+      <div class="report-greeting">Dear Brand Owner,</div>
+      <p style="color:var(--text-light);margin:10px 0 4px;">
+        We've read your description of the pressure on
+        <strong id="reportBrandName" style="color:var(--primary-dark);"></strong>.
+      </p>
+      <p style="color:var(--text-light);">
+        This blueprint is built from your exact combination of industry, model, stage, scale, market, and pain — not a template.
+      </p>
+      <div class="report-meta">
+        <span>Blueprint ID · <span id="reportId">Lumi-2026-07-18</span></span>
+        <span>Generated · <span id="reportDate">2026.07.18</span></span>
+        <span id="reportProfileTag"></span>
+      </div>
+
+      <div class="report-section">
+        <h3><span class="num">01</span> Your Problem, Diagnosed</h3>
+        <div class="blueprint-box">
+          <div class="bp-label">Specific Diagnosis</div>
+          <div class="bp-content" id="diagnosisText"></div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h3><span class="num">02</span> The Comparable Playbook</h3>
+        <div class="blueprint-box">
+          <div class="bp-label">Matched Case</div>
+          <div class="bp-content" id="analogCaseText"></div>
+        </div>
+        <p style="font-size:var(--fs-small);color:var(--text-light);margin-top:6px;font-family:var(--font-sans);" id="analogMatchNote"></p>
+      </div>
+
+      <div class="report-section">
+        <h3><span class="num">03</span> Your Step-by-Step Blueprint</h3>
+        <ul class="action-list" id="actionList"></ul>
+      </div>
+
+      <div class="report-section">
+        <h3><span class="num">04</span> What You Can Do Today</h3>
+        <div class="blueprint-box" style="border-left-color:var(--primary);">
+          <div class="bp-label">Immediate Action</div>
+          <div class="bp-content" id="todayActionText"></div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h3><span class="num">05</span> Data That Grounds This Plan</h3>
+        <div class="intel-grid" id="dataPointsGrid"></div>
+      </div>
+
+      <div class="report-section">
+        <h3><span class="num">06</span> Recommended Reading & Listening</h3>
+        <div class="rec-grid" id="reportRecs"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ Your Decision Mindset · MBTI</div>
+      <div class="card-subtitle">How your personality interacts with this challenge.</div>
+      <div id="mbtiPlaceholder" class="mbti-placeholder">Select your MBTI above for a personalized note. Skip if unsure.</div>
+      <div id="mbtiResult" class="mbti-result"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ Tarot Guidance</div>
+      <div class="card-subtitle">A moment of reflection.</div>
+      <div class="tarot-area">
+        <div class="tarot-card" id="tarotCard">
+          <div class="tarot-back">🌙</div>
+          <div class="tarot-hint">Tap to draw</div>
+          <div class="tarot-face">
+            <div class="tarot-symbol" id="tarotSymbol">🌙</div>
+            <div class="tarot-name" id="tarotName">The Moon</div>
+          </div>
+        </div>
+      </div>
+      <div class="tarot-meanings" id="tarotMeanings">
+        <span class="meaning-label">✦ Card Interpretation</span>
+        <span id="tarotMeaningText"></span>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-text">"You are closer to your goal than you think —<br>you just need someone to light the way."</div>
+      <div class="quote-author">Lumi Lab · Light your way to achievable goals</div>
+    </div>
+  </div>
+
+  <!-- ============ MAGAZINE MAIN COVER ============ -->
+  <div class="magazine-cover" id="magazineCover">
+    <div class="mag-cover-content">
+      <div class="mag-issue">Issue 07 · 2026</div>
+      <div class="mag-headline">The Commerce Revolution:<br>When AI Decides What We Buy</div>
+      <div class="mag-sub">Live commerce, agentic AI, and the collapse of the traditional funnel — what it means for brands of every size.</div>
+      <div class="mag-tags">
+        <span class="mag-tag">Market Trends</span>
+        <span class="mag-tag">Case Studies</span>
+        <span class="mag-tag">Customer Insights</span>
+        <span class="mag-tag">Founder Stories</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Magazine Rack: 6 issues with reliable images -->
+  <div class="card">
+    <div class="card-title">✦ Magazine Rack · This Month's Issues</div>
+    <div class="card-subtitle">Click any cover to open the full issue.</div>
+    <div class="mag-gallery">
+      
+      <a class="mag-thumb" href="https://hbr.org/magazine" target="_blank" rel="noopener">
+        <div class="mag-thumb-cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9781633697683-L.jpg" alt="Harvard Business Review cover" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=300&q=80';" />
+        </div>
+        <div class="mag-thumb-body">
+          <div class="mag-thumb-title">Harvard Business Review</div>
+          <div class="mag-thumb-issue">Strategy · Leadership</div>
+          <div class="mag-thumb-cta">Open issue →</div>
+        </div>
+      </a>
+
+      <a class="mag-thumb" href="https://www.inc.com/magazine" target="_blank" rel="noopener">
+        <div class="mag-thumb-cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780451494177-L.jpg" alt="Inc. Magazine cover" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=80';" />
+        </div>
+        <div class="mag-thumb-body">
+          <div class="mag-thumb-title">Inc. Magazine</div>
+          <div class="mag-thumb-issue">Founders · Growth</div>
+          <div class="mag-thumb-cta">Open issue →</div>
+        </div>
+      </a>
+
+      <a class="mag-thumb" href="https://www.fastcompany.com/magazine" target="_blank" rel="noopener">
+        <div class="mag-thumb-cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780385535236-L.jpg" alt="Fast Company cover" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=300&q=80';" />
+        </div>
+        <div class="mag-thumb-body">
+          <div class="mag-thumb-title">Fast Company</div>
+          <div class="mag-thumb-issue">Innovation · Design</div>
+          <div class="mag-thumb-cta">Open issue →</div>
+        </div>
+      </a>
+
+      <a class="mag-thumb" href="https://www.wired.com/magazine/" target="_blank" rel="noopener">
+        <div class="mag-thumb-cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780399588167-L.jpg" alt="Wired cover" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=300&q=80';" />
+        </div>
+        <div class="mag-thumb-body">
+          <div class="mag-thumb-title">Wired</div>
+          <div class="mag-thumb-issue">Technology · Future</div>
+          <div class="mag-thumb-cta">Open issue →</div>
+        </div>
+      </a>
+
+      <a class="mag-thumb" href="https://sloanreview.mit.edu/" target="_blank" rel="noopener">
+        <div class="mag-thumb-cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780262039130-L.jpg" alt="MIT Sloan Management Review cover" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=300&q=80';" />
+        </div>
+        <div class="mag-thumb-body">
+          <div class="mag-thumb-title">MIT Sloan Management Review</div>
+          <div class="mag-thumb-issue">Management · Research</div>
+          <div class="mag-thumb-cta">Open issue →</div>
+        </div>
+      </a>
+
+      <a class="mag-thumb" href="https://www.forbes.com/" target="_blank" rel="noopener">
+        <div class="mag-thumb-cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780316412728-L.jpg" alt="Forbes cover" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=300&q=80';" />
+        </div>
+        <div class="mag-thumb-body">
+          <div class="mag-thumb-title">Forbes</div>
+          <div class="mag-thumb-issue">Business · Finance</div>
+          <div class="mag-thumb-cta">Open issue →</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Market Trends -->
+  <div class="card">
+    <div class="card-title">✦ Market Trends · What's Moving Now</div>
+    <div class="card-subtitle">Signals from global research — refreshed for 2026.</div>
+    <ul class="trend-list">
+      <li>
+        <div class="trend-icon">🤖</div>
+        <div class="trend-body">
+          <div class="trend-title">AI agents are collapsing the traditional purchase funnel</div>
+          <div class="trend-desc">Consumers increasingly delegate discovery and evaluation to AI agents. In the US, social commerce (+62.9%) and quick commerce (+62.2%) are outpacing traditional e-commerce. Brands must optimize for AI readability — not just human attention.</div>
+          <span class="trend-tag">NIQ · 2026</span>
+        </div>
+      </li>
+      <li>
+        <div class="trend-icon">📊</div>
+        <div class="trend-body">
+          <div class="trend-title">Marketing budgets plateau — but AI investment surges</div>
+          <div class="trend-desc">CMOs allocate 15.3% of budgets to AI, yet only 30% report full AI readiness. The gap between investment and maturity is where competitive advantage lives.</div>
+          <span class="trend-tag">Gartner · 2026</span>
+        </div>
+      </li>
+      <li>
+        <div class="trend-icon">🧑‍💻</div>
+        <div class="trend-body">
+          <div class="trend-title">The "One Person Company" rises — AI as the great equalizer</div>
+          <div class="trend-desc">Single-founder startups now represent 36.3% of US new ventures (up from 23.7% in 2019). AI tools let solo operators compete with teams, but fragmented support systems remain a barrier.</div>
+          <span class="trend-tag">Carta / Xinhua · 2026</span>
+        </div>
+      </li>
+      <li>
+        <div class="trend-icon">🛒</div>
+        <div class="trend-body">
+          <div class="trend-title">Retail media becomes the fastest-growing ad channel</div>
+          <div class="trend-desc">Global retail media spend reached $184B in 2025 with 270+ networks. For small brands, niche retail media partnerships offer targeted reach without competing on broad platforms.</div>
+          <span class="trend-tag">NIQ · 2026</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Case Studies -->
+  <div class="card">
+    <div class="card-title">✦ Case Studies · Real Brands, Real Moves</div>
+    <div class="card-subtitle">Analogizable lessons from companies that solved problems similar to yours.</div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-brand">Glossier</div>
+        <div class="case-insight">Built an audience of 1.3M monthly readers through Into The Gloss before launching a single product. Generated $100K+ in sales within 24 hours of launch — no paid ads.</div>
+        <div class="case-takeaway"><strong>Takeaway:</strong> Build the audience first. Demand should exist before the product does.</div>
+        <a class="case-link" href="https://www.vogue.com/article/emily-weiss-recounts-the-highs-and-lows-of-building-the-glossier-empire-vb" target="_blank" rel="noopener">Read the founder's account →</a>
+      </div>
+      <div class="case-card">
+        <div class="case-brand">Patagonia</div>
+        <div class="case-insight">Legally embedded environmental purpose into company ownership. Gives 1% of revenue to grassroots groups — $14.7M in 2025 alone — while maintaining $1B+ in annual sales.</div>
+        <div class="case-takeaway"><strong>Takeaway:</strong> Purpose isn't marketing. When it's structural, customers reward consistency.</div>
+        <a class="case-link" href="https://www.patagonia.jp/progress-report/" target="_blank" rel="noopener">View Patagonia's progress report →</a>
+      </div>
+      <div class="case-card">
+        <div class="case-brand">Notion</div>
+        <div class="case-insight">Grew through template marketplaces and ambassador programs, turning power users into a scalable acquisition engine without a traditional sales team.</div>
+        <div class="case-takeaway"><strong>Takeaway:</strong> Design for your super-users. They become your distribution.</div>
+      </div>
+      <div class="case-card">
+        <div class="case-brand">Oatly</div>
+        <div class="case-insight">Attached a niche product to coffee culture through barista partnerships and bold, opinionated branding — turning a niche into a mainstream movement.</div>
+        <div class="case-takeaway"><strong>Takeaway:</strong> Find a cultural ritual to attach to. Relevance beats reach.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Insights -->
+  <div class="card">
+    <div class="card-title">✦ Customer Insights · What Buyers Actually Want</div>
+    <div class="card-subtitle">Behavioral data and benchmarks to ground your decisions.</div>
+    <div class="intel-grid">
+      <div class="intel-item">
+        <div class="intel-name">Retention beats acquisition <span class="intel-badge">Priority</span></div>
+        <div class="intel-desc">Retaining a customer costs 5–7x less than acquiring one. Yet many brands over-index on top-of-funnel.</div>
+      </div>
+      <div class="intel-item">
+        <div class="intel-name">AI is already describing your brand <span class="intel-badge">Urgent</span></div>
+        <div class="intel-desc">47% of consumers and 60% of B2B buyers consulted GenAI before a recent purchase. Vague content gets flattened.</div>
+      </div>
+      <div class="intel-item">
+        <div class="intel-name">Discovery-led commerce is the new normal <span class="intel-badge">Channel</span></div>
+        <div class="intel-desc">Nearly 60% of APAC consumers shop via social and quick commerce. In the West, nearly one-third buy after social discovery.</div>
+      </div>
+      <div class="intel-item">
+        <div class="intel-name">Emotional value commands premium <span class="intel-badge">Pricing</span></div>
+        <div class="intel-desc">Consumers pay 15–30% more for products that support well-being, calm, and belonging.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Database -->
+  <div class="card">
+    <div class="card-title">✦ Strategic Database · Benchmarks at a Glance</div>
+    <div class="card-subtitle">Reference points for realistic goal-setting.</div>
+    <div style="overflow-x:auto;">
+      <table class="db-table">
+        <thead><tr><th>Metric</th><th>Healthy Range</th><th>Why It Matters</th></tr></thead>
+        <tbody>
+          <tr><td class="db-metric">90-day Retention</td><td>40–60% (DTC)</td><td>Strongest predictor of long-term profitability.</td></tr>
+          <tr><td class="db-metric">CAC Payback</td><td>&lt;6 months</td><td>Faster payback funds growth without outside capital.</td></tr>
+          <tr><td class="db-metric">Email Open Rate</td><td>25–35%</td><td>Owned channels outperform paid when nurtured.</td></tr>
+          <tr><td class="db-metric">Repeat Purchase (6mo)</td><td>20–30%</td><td>Leading indicator of product-market fit.</td></tr>
+          <tr><td class="db-metric">Content Engagement</td><td>3–6%</td><td>Signals resonance — refine topics based on what connects.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Biographies -->
+  <div class="card">
+    <div class="card-title">✦ Biographies · Founders Who Solved Hard Problems</div>
+    <div class="card-subtitle">Stories from leaders whose paths may resemble yours.</div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <div class="bio-name">Emily Weiss</div>
+        <div class="bio-role">Founder, Glossier</div>
+        <div class="bio-desc">Started as a Vogue assistant with no beauty industry pedigree. Built Into The Gloss into a 1.3M-reader community, then launched Glossier with products shaped by years of audience conversations.</div>
+        <a class="bio-link" href="https://www.vogue.com/article/emily-weiss-recounts-the-highs-and-lows-of-building-the-glossier-empire-vb" target="_blank" rel="noopener">Read her story →</a>
+      </div>
+      <div class="bio-card">
+        <div class="bio-name">Yvon Chouinard</div>
+        <div class="bio-role">Founder, Patagonia</div>
+        <div class="bio-desc">A rock climber who built a $1B+ company by refusing conventional business logic. Embedded environmental purpose into legal ownership and gave away the company.</div>
+        <a class="bio-link" href="https://archive.org/details/9-18-gelles_202512" target="_blank" rel="noopener">Listen to the biography →</a>
+      </div>
+      <div class="bio-card">
+        <div class="bio-name">Sarah Fleischer</div>
+        <div class="bio-role">Founder, tozero</div>
+        <div class="bio-desc">Building a hardware recycling startup in a capital-intensive space. Recommends <em>The Hard Thing About Hard Things</em> for its honest portrayal of founder loneliness.</div>
+        <a class="bio-link" href="https://www.weforum.org/podcasts/meet-the-leader/books-shaped-tech-founders-reading-ai" target="_blank" rel="noopener">Hear her book recommendation →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INSPIRATION LIBRARY: Shelf ============ -->
+  <div class="card" style="background:transparent;border:none;box-shadow:none;padding:0;">
+    <div class="card-title" style="padding-left:4px;">✦ Inspiration Library · The Shelf</div>
+    <div class="card-subtitle" style="padding-left:4px;">Click any book to open its page — a real shelf, a real library.</div>
+    <div class="shelf-wrap">
+      <div class="shelf-row" id="shelfRow1"></div>
+      <div class="shelf-plank"></div>
+      <div class="shelf-label">Business · Strategy · Founder Stories</div>
+      <div class="shelf-row" id="shelfRow2"></div>
+      <div class="shelf-plank"></div>
+      <div class="shelf-label">Mindset · Creativity · Long-term Thinking</div>
+    </div>
+  </div>
+
+  <!-- ===== Footer with owner name + email ===== -->
+  <footer class="footer">
+    <div class="footer-logo">Lumi Lab</div>
+    <div class="footer-en">Light your way to achievable goals</div>
+    <div class="footer-owner">
+      <span class="owner-name">Tracy Hong</span>
+      <span class="owner-role">Founder &amp; Lead Consultant</span>
+      <a class="owner-mail" href="mailto:hongyaqi0611@gmail.com">hongyaqi0611@gmail.com</a>
+    </div>
+    <div class="footer-copy">© 2026 Lumi Lab · All rights reserved.</div>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   State
+============================================================ */
+const state = { brand:"", mbti:"", tarotDrawn:false, formData:{} };
+
+/* ============================================================
+   Tarot Deck
+============================================================ */
+const tarotDeck = [
+  {name:"The Fool",symbol:"🃏",meaning:"A new beginning is calling. Release over-planning and take the first step with curiosity."},
+  {name:"The Magician",symbol:"✨",meaning:"You have more resources than you realize. Turn ideas into action and focus on the result you truly want."},
+  {name:"The High Priestess",symbol:"🌙",meaning:"The answer isn't outside — it's within you. Give yourself quiet moments; intuition will show the next step."},
+  {name:"The Empress",symbol:"🌷",meaning:"Abundance and creativity are flowing. Nurture what you're building with care."},
+  {name:"The Emperor",symbol:"🏛️",meaning:"Time to build structure and discipline. Set clear rules and boundaries for your goals."},
+  {name:"The Lovers",symbol:"💞",meaning:"An important choice is in front of you. Listen to your inner voice and choose the aligned direction."},
+  {name:"The Chariot",symbol:"⚔️",meaning:"Move forward with determination. You already have enough strength — stay focused."},
+  {name:"Strength",symbol:"🦁",meaning:"True strength comes from gentleness and patience. Believe in yourself."},
+  {name:"The Hermit",symbol:"🕯️",meaning:"Step back and give yourself space to reflect. Answers will emerge in quiet."},
+  {name:"Wheel of Fortune",symbol:"🎡",meaning:"Change is happening. Flow with it rather than resisting."},
+  {name:"The Star",symbol:"⭐",meaning:"Hope and healing are near. Keep the faith — you're on the right path."},
+  {name:"The Moon",symbol:"🌙",meaning:"Some uncertainty is normal. Move forward slowly with curiosity."}
+];
+
+/* ============================================================
+   MBTI Insights
+============================================================ */
+const mbtiInsights = {
+  INTJ:"You see things systemically. Beware perfectionism delaying your start — give yourself a 'done is better than perfect' experiment window.",
+  INTP:"Your analytical ability is strong, but too many possibilities can paralyze you. Set a 'good enough' decision standard and commit.",
+  ENTJ:"You drive things forward naturally. Leave room for dialogue while pursuing efficiency.",
+  ENTP:"You're full of ideas. The challenge is converging them into executable plans. Give each idea a minimum validation step.",
+  INFJ:"You have deep insight into people's needs. Care for yourself first before caring for everyone.",
+  INFP:"Your values are your compass. Allow yourself to go slow, but set small deadlines so dreams land.",
+  ENFJ:"You unite and inspire people. Beware over-carrying others' expectations — set gentle boundaries.",
+  ENFP:"Your passion is your brand's best nutrient. Break big goals into weekly small actions.",
+  ISTJ:"You're steady and reliable. Occasionally try one small new approach.",
+  ISFJ:"You're attentive and caring. Reserve space for yourself too.",
+  ESTJ:"You have strong execution skills. Leave flexibility for surprises in the process.",
+  ESFJ:"You build relationships well. Fill yourself first to give sustainably.",
+  ISTP:"You're calm and practical. Share your thinking process so others can follow.",
+  ISFP:"You have a keen intuition for aesthetics. Trust your taste and set light structures.",
+  ESTP:"You're action-oriented. Pause and review occasionally — turn intuition into repeatable strategy.",
+  ESFP:"Your charm helps your brand be seen. Set a small goal for the next three months."
+};
+
+/* ============================================================
+   KNOWLEDGE MATRIX
+============================================================ */
+const diagnoses = {
+  fashion:{
+    conversion:"In fashion, conversion failure is almost always a fit-and-confidence problem, not a price problem. Shoppers abandon because they can't visualize how the garment will look on *them*. Size uncertainty, poor photography, and missing fit cues cost more sales than price ever does.",
+    cac:"Fashion CAC rises when you're buying broad audiences instead of intent-rich ones. The category has high return rates and low repeat frequency, so paid acquisition rarely pays back unless you're capturing emails and building a styling relationship.",
+    retention:"Fashion retention is broken by seasonality and lack of a 'reason to return.' Most DTC apparel brands lose 70%+ of first-time buyers within 90 days because there's no styling continuity, no wardrobe logic, and no membership reason.",
+    positioning:"Fashion positioning fails when you compete on 'quality basics' — a category with no differentiation. The winning position is usually a specific aesthetic identity or a specific body/occasion use case, not a price-quality claim.",
+    pricing:"Fashion pricing problems usually come from anchoring against fast fashion instead of against the customer's actual alternative. If your product lasts 5x longer, pricing against Zara is a category error.",
+    capacity:"Fashion teams get stretched by SKU proliferation. Every additional colorway multiplies photography, copy, and inventory risk. The fix is usually SKU pruning, not hiring.",
+    channel:"Fashion channel choice depends on whether your product needs to be seen (visual) or felt (tactile). Instagram/TikTok suit visual identity; offline pop-ups suit tactile trust. Choosing wrong wastes budget.",
+    product:"Fashion PMF is usually proven by repeat purchase rate and return rate together. High returns with high repeats means fit is the issue; low repeats with low returns means the product is forgettable."
+  },
+  food:{
+    conversion:"Food conversion problems are usually about trust and sensory imagination. Customers can't taste online, so they need social proof, ingredient transparency, and a clear 'what will this feel like' narrative.",
+    cac:"Food CAC rises when you compete on generic keywords. The category rewards subscription lock-in and local/community targeting far more than broad paid social.",
+    retention:"Food retention is driven by consumption rhythm. If your product doesn't fit an existing daily or weekly habit, repeat purchase dies. The fix is habit-anchoring, not discounting.",
+    positioning:"Food positioning fails when you're 'better tasting' or 'healthier' — both are crowded claims. Winning positions are usually occasion-specific (morning ritual, post-workout, hosting) or identity-specific.",
+    pricing:"Food pricing problems often come from comparing to commodity alternatives instead of to the experience you replace. A specialty coffee priced against instant coffee will always look expensive.",
+    capacity:"Food teams get stretched by perishability and logistics. The fix is usually narrowing the menu and lengthening shelf life, not adding people.",
+    channel:"Food channel choice depends on whether your product is discovery-led (impulse) or ritual-led (repeat). Discovery products belong on social; ritual products belong in subscription and retail.",
+    product:"Food PMF is proven by repeat rate within 30 days and word-of-mouth. If people don't reorder within a month, the product hasn't earned a habit slot."
+  },
+  beauty:{
+    conversion:"Beauty conversion is a trust problem. Customers need to see skin, texture, and results on people like them. Generic studio photography underperforms user-generated and before/after content by a wide margin.",
+    cac:"Beauty CAC is brutal because the category is saturated. Winning brands win through community, education, and owned channels — not through outbidding competitors on Meta.",
+    retention:"Beauty retention depends on routine integration. Products that fit an existing 3-step routine retain; products that require a new routine churn.",
+    positioning:"Beauty positioning fails when it's 'clean' or 'effective' — both are table stakes. Winning positions are usually a specific skin concern, a specific ritual, or a specific identity.",
+    pricing:"Beauty pricing problems come from anchoring against drugstore instead of against the dermatologist or the salon. Reframe the comparison and the price makes sense.",
+    capacity:"Beauty teams get stretched by content volume. The fix is usually a content system (templates, creators, UGC pipeline), not more hires.",
+    channel:"Beauty channel choice depends on education needs. High-education products need long-form (YouTube, email); low-education products need short-form (TikTok, Reels).",
+    product:"Beauty PMF is proven by repeat purchase and by customers describing the product in their own words. If they can't articulate the benefit, it isn't differentiated."
+  },
+  tech:{
+    conversion:"SaaS conversion failure is usually an activation problem, not a pricing problem. Users sign up, don't reach the 'aha' moment, and churn silently. The fix is onboarding design, not more features.",
+    cac:"SaaS CAC rises when you're buying top-of-funnel instead of building product-led loops. The category rewards referral, template sharing, and community far more than paid acquisition.",
+    retention:"SaaS retention is driven by workflow embedding. If your product is a 'nice to have' that sits outside the daily workflow, churn is structural. The fix is integration depth, not discounts.",
+    positioning:"SaaS positioning fails when it's feature-listed instead of outcome-named. Buyers don't buy features; they buy a specific job done faster.",
+    pricing:"SaaS pricing problems usually come from seat-based models in a usage-based world (or vice versa). The fix is aligning the pricing metric with the value metric.",
+    capacity:"SaaS teams get stretched by support and custom requests. The fix is usually documentation and templates, not more engineers.",
+    channel:"SaaS channel choice depends on ACV. Low ACV needs product-led growth and content; high ACV needs sales-assisted and partnerships.",
+    product:"SaaS PMF is proven by retention cohorts and by users being 'very disappointed' if the product disappeared. Feature usage is a weak signal."
+  },
+  health:{
+    conversion:"Wellness conversion is a credibility problem. Customers need science, credentials, and real outcomes — not aspirational imagery. Vague claims kill conversion.",
+    cac:"Wellness CAC rises when you target 'everyone who wants to feel better.' The category rewards targeting a specific condition or life stage.",
+    retention:"Wellness retention depends on perceived progress. If customers can't see or feel a change within 2–4 weeks, they churn. The fix is progress tracking and expectation-setting.",
+    positioning:"Wellness positioning fails when it's 'holistic' or 'natural' — both are crowded. Winning positions are specific outcomes for specific people.",
+    pricing:"Wellness pricing problems come from comparing to free alternatives (YouTube, apps) instead of to the practitioner or clinic you replace.",
+    capacity:"Wellness teams get stretched by 1:1 delivery. The fix is group formats and asynchronous content, not more practitioners.",
+    channel:"Wellness channel choice depends on trust level. High-trust categories need practitioners and referrals; low-trust categories need social proof and community.",
+    product:"Wellness PMF is proven by outcome data and by referral rate. If customers don't refer, the outcome isn't strong enough to talk about."
+  },
+  pet:{
+    conversion:"Pet conversion is an emotional-trust problem. Owners buy for their pet's wellbeing, not for themselves. Conversion improves with vet credibility, ingredient transparency, and pet-specific testimonials.",
+    cac:"Pet CAC rises when you target 'pet owners' broadly. The category rewards targeting by pet age, breed, or specific health concern.",
+    retention:"Pet retention depends on consumption rhythm and pet lifecycle. Subscription works when it aligns with how fast the product is used. Misaligned cadence causes churn.",
+    positioning:"Pet positioning fails when it's 'premium' — every pet brand says that. Winning positions are specific health outcomes or specific life stages.",
+    pricing:"Pet pricing problems come from comparing to supermarket brands instead of to vet bills and specialty alternatives.",
+    capacity:"Pet teams get stretched by customer service and personalization. The fix is self-serve subscription management, not more support staff.",
+    channel:"Pet channel choice depends on trust source. Vet-recommended channels differ from community-recommended channels; choosing the wrong one wastes spend.",
+    product:"Pet PMF is proven by subscription retention and by owners reporting visible changes in their pet."
+  },
+  home:{
+    conversion:"Home conversion is a visualization problem. Customers can't picture the product in their space. Room-context photography and scale references drive conversion far more than price.",
+    cac:"Home CAC rises when you compete on generic decor keywords. The category rewards inspiration-led content and Pinterest/Instagram discovery.",
+    retention:"Home retention is structurally low because purchases are infrequent. The fix is complementary product paths and seasonal refresh, not discounts.",
+    positioning:"Home positioning fails when it's 'minimalist' or 'timeless' — both are crowded. Winning positions are specific material stories or specific room use cases.",
+    pricing:"Home pricing problems come from comparing to mass-market instead of to the design alternative you replace.",
+    capacity:"Home teams get stretched by logistics and returns. The fix is packaging and size-guide design, not more warehouse staff.",
+    channel:"Home channel choice depends on whether the product needs to be seen in context. Context-dependent products need inspiration platforms; context-independent ones can sell on marketplaces.",
+    product:"Home PMF is proven by return rate and by customers sharing photos of the product in their space."
+  },
+  education:{
+    conversion:"EdTech conversion is an outcome-clarity problem. Buyers need to see the specific transformation and the time-to-value. Vague 'learn anything' promises kill conversion.",
+    cac:"EdTech CAC rises when you target 'people who want to learn.' The category rewards targeting a specific career transition or exam deadline.",
+    retention:"EdTech retention depends on completion and social accountability. Self-paced courses churn; cohort-based and community-anchored programs retain.",
+    positioning:"EdTech positioning fails when it's 'world-class instructors' — every platform says that. Winning positions are specific outcomes with specific timelines.",
+    pricing:"EdTech pricing problems come from comparing to free content instead of to the career outcome or the bootcamp alternative.",
+    capacity:"EdTech teams get stretched by content production. The fix is cohort templates and creator partnerships, not more instructors.",
+    channel:"EdTech channel choice depends on urgency. High-urgency (exam prep) converts on search; low-urgency (skills) converts on community and content.",
+    product:"EdTech PMF is proven by completion rate and by learners reporting the outcome they came for."
+  },
+  finance:{
+    conversion:"FinTech conversion is a trust problem. Users need regulatory clarity, security signals, and a clear understanding of fees. Confusion kills conversion more than price.",
+    cac:"FinTech CAC rises when you buy broad audiences. The category rewards referral and embedded partnerships far more than paid social.",
+    retention:"FinTech retention depends on daily utility. Products that become part of a financial routine retain; products used occasionally churn.",
+    positioning:"FinTech positioning fails when it's 'simple and secure' — both are table stakes. Winning positions are specific financial jobs (saving for X, managing Y).",
+    pricing:"FinTech pricing problems come from hidden fees or unclear value metrics. Transparency usually increases conversion more than lowering price.",
+    capacity:"FinTech teams get stretched by compliance. The fix is process automation and template legal work, not more headcount.",
+    channel:"FinTech channel choice depends on trust and regulation. High-trust markets need partnerships and referrals; low-trust markets need education content.",
+    product:"FinTech PMF is proven by activation and by users moving meaningful money through the product, not just signing up."
+  },
+  services:{
+    conversion:"Service conversion is a credibility and scoping problem. Buyers need to see relevant past work and understand exactly what they'll get. Vague service pages kill conversion.",
+    cac:"Service CAC rises when you rely on broad ads. The category rewards referrals, case studies, and niche positioning far more than paid acquisition.",
+    retention:"Service retention depends on relationship depth and outcome visibility. Clients churn when they can't see progress. The fix is reporting and milestone design.",
+    positioning:"Service positioning fails when it's 'full-service' — it signals no specialty. Winning positions are specific problems for specific client types.",
+    pricing:"Service pricing problems come from hourly billing in a value-based world. The fix is outcome-based or retainer pricing anchored to client value.",
+    capacity:"Service teams get stretched by custom scopes. The fix is productized offerings and clear boundaries, not more hours.",
+    channel:"Service channel choice depends on trust. High-trust services need referrals and thought leadership; low-trust services need marketplaces and reviews.",
+    product:"Service PMF is proven by referral rate and by clients renewing without renegotiation."
+  }
+};
+
+const analogousCases = {
+  fashion:{
+    conversion:{brand:"Everlane",geo:"US",size:"mid",stage:"growth",text:"Everlane faced fit uncertainty and high returns in DTC apparel. They invested in radical material transparency and fit guides, and built 'Choose What You Pay' — reframing price as a relationship rather than a discount. Conversion rose because trust rose.",takeaway:"In fashion, trust signals (fit, material, sourcing) convert better than discounts."},
+    cac:{brand:"Reformation",geo:"US",size:"mid",stage:"growth",text:"Reformation built a content engine around sustainability and style education, turning organic and email into its primary acquisition channels. Paid became a supplement, not the engine.",takeaway:"Own the content layer before you rent the ad layer."},
+    retention:{brand:"Rent the Runway",geo:"US",size:"large",stage:"scale",text:"RTR faced low repeat in apparel and shifted to a subscription model that created a recurring reason to return. Retention became structural, not promotional.",takeaway:"If the category is infrequent, build a recurring reason to return."},
+    positioning:{brand:"Gymshark",geo:"EU",size:"mid",stage:"growth",text:"Gymshark stopped competing on 'quality activewear' and built a specific identity around gym culture and athlete community. Positioning became an identity, not a claim.",takeaway:"Position on identity, not on product attributes."},
+    pricing:{brand:"Patagonia",geo:"US",size:"large",stage:"mature",text:"Patagonia priced against the cost of repair and longevity, not against fast fashion. The comparison reframe justified premium pricing.",takeaway:"Reframe the comparison set to justify your price."},
+    capacity:{brand:"Cuyana",geo:"US",size:"small",stage:"growth",text:"Cuyana pruned SKUs to 'fewer, better things,' reducing photography, inventory, and copy burden while strengthening brand clarity.",takeaway:"SKU pruning is a capacity strategy."},
+    channel:{brand:"Glossier",geo:"US",size:"small",stage:"early",text:"Glossier built Into The Gloss as a discovery engine before launching product — channel choice was content-first, not ads-first.",takeaway:"Choose the channel that matches how your product is discovered."},
+    product:{brand:"Allbirds",geo:"US",size:"mid",stage:"growth",text:"Allbirds validated PMF through repeat purchase and word-of-mouth before scaling paid. They tracked return rate and repeat rate together to diagnose fit vs. forgettability.",takeaway:"Read repeat and return together to diagnose PMF."}
+  },
+  food:{
+    conversion:{brand:"Blue Bottle Coffee",geo:"US",size:"mid",stage:"growth",text:"Blue Bottle converted online by translating sensory experience into narrative — origin stories, roast notes, brewing guides. Trust replaced taste-online.",takeaway:"Replace the missing sense with narrative and proof."},
+    cac:{brand:"Oatly",geo:"EU",size:"mid",stage:"growth",text:"Oatly acquired through barista partnerships and cultural placement rather than broad paid social — CAC fell as cultural relevance rose.",takeaway:"Cultural placement beats paid reach."},
+    retention:{brand:"HelloFresh",geo:"EU",size:"large",stage:"scale",text:"HelloFresh anchored subscription to the weekly dinner ritual, making repeat purchase a habit rather than a decision.",takeaway:"Anchor repeat to an existing habit."},
+    positioning:{brand:"RXBAR",geo:"US",size:"small",stage:"growth",text:"RXBAR positioned on radical ingredient transparency ('No B.S.') instead of 'healthy' — a specific claim in a crowded category.",takeaway:"Specific claims beat crowded ones."},
+    pricing:{brand:"Blue Bottle Coffee",geo:"US",size:"mid",stage:"growth",text:"Blue Bottle priced against the café experience it replaced, not against supermarket coffee.",takeaway:"Price against the experience you replace."},
+    capacity:{brand:"Sweetgreen",geo:"US",size:"large",stage:"scale",text:"Sweetgreen narrowed its menu to reduce perishability and logistics complexity while strengthening brand clarity.",takeaway:"Narrow the menu to widen the margin."},
+    channel:{brand:"Chobani",geo:"US",size:"large",stage:"mature",text:"Chobani won through retail shelf presence and sampling, matching channel to ritual-led repeat purchase.",takeaway:"Ritual products belong where rituals happen."},
+    product:{brand:"Oatly",geo:"EU",size:"mid",stage:"growth",text:"Oatly proved PMF through repeat rate in coffee shops before scaling retail — habit slot proven first.",takeaway:"Prove the habit slot before scaling."}
+  },
+  beauty:{
+    conversion:{brand:"Glossier",geo:"US",size:"small",stage:"early",text:"Glossier converted through user-generated content and community proof — real skin, real routines — instead of studio perfection.",takeaway:"Show real people using it, not idealized imagery."},
+    cac:{brand:"The Ordinary",geo:"Global",size:"mid",stage:"growth",text:"The Ordinary acquired through ingredient education and radical price transparency, turning content into its primary CAC-lowering engine.",takeaway:"Education is acquisition."},
+    retention:{brand:"Curology",geo:"US",size:"mid",stage:"growth",text:"Curology built retention around a personalized routine with progress tracking, making the product part of a recurring habit.",takeaway:"Fit into the routine, not beside it."},
+    positioning:{brand:"Drunk Elephant",geo:"US",size:"mid",stage:"growth",text:"Drunk Elephant positioned on 'clean-clinical' — a specific intersection, not a generic 'clean' claim.",takeaway:"Own an intersection, not a category."},
+    pricing:{brand:"The Ordinary",geo:"Global",size:"mid",stage:"growth",text:"The Ordinary priced against ingredient cost, reframing the comparison from luxury to transparency.",takeaway:"Reframe the price comparison."},
+    capacity:{brand:"Glossier",geo:"US",size:"small",stage:"early",text:"Glossier built a UGC and creator pipeline to scale content without scaling headcount.",takeaway:"Build a content system, not a content team."},
+    channel:{brand:"Fenty Beauty",geo:"US",size:"large",stage:"scale",text:"Fenty used short-form video and inclusive shade-range storytelling to match low-education discovery with high-impact content.",takeaway:"Match content length to education need."},
+    product:{brand:"Curology",geo:"US",size:"mid",stage:"growth",text:"Curology proved PMF through repeat subscriptions and customers describing outcomes in their own words.",takeaway:"If customers can't articulate it, it isn't differentiated."}
+  },
+  tech:{
+    conversion:{brand:"Notion",geo:"Global",size:"small",stage:"early",text:"Notion fixed activation by shipping templates that let users reach the 'aha' moment before building from scratch.",takeaway:"Design onboarding around the aha, not the feature list."},
+    cac:{brand:"Calendly",geo:"US",size:"mid",stage:"growth",text:"Calendly grew through product-led loops — every shared link was a distribution event. CAC fell as usage rose.",takeaway:"Build the loop into the product."},
+    retention:{brand:"Slack",geo:"US",size:"large",stage:"scale",text:"Slack embedded into daily workflow, making churn structurally costly. Retention came from integration depth.",takeaway:"Embed into the daily workflow."},
+    positioning:{brand:"Basecamp",geo:"US",size:"mid",stage:"mature",text:"Basecamp positioned on a specific job — calm project management — instead of feature breadth.",takeaway:"Name the outcome, not the features."},
+    pricing:{brand:"Notion",geo:"Global",size:"small",stage:"early",text:"Notion aligned pricing to usage and team size, matching the value metric to the pricing metric.",takeaway:"Align the pricing metric to the value metric."},
+    capacity:{brand:"Zapier",geo:"Global",size:"mid",stage:"growth",text:"Zapier scaled support through documentation and templates, reducing custom-request burden.",takeaway:"Documentation is capacity."},
+    channel:{brand:"HubSpot",geo:"US",size:"large",stage:"scale",text:"HubSpot matched channel to ACV — content and inbound for low ACV, sales-assisted for high ACV.",takeaway:"Match channel to deal size."},
+    product:{brand:"Figma",geo:"US",size:"large",stage:"scale",text:"Figma proved PMF through retention cohorts and the 'very disappointed' test, not feature usage.",takeaway:"Retention cohorts beat feature metrics."}
+  },
+  health:{
+    conversion:{brand:"Headspace",geo:"US",size:"mid",stage:"growth",text:"Headspace converted through science-backed framing and credential signals, replacing vague wellness language with credibility.",takeaway:"Credibility converts better than aspiration."},
+    cac:{brand:"Calm",geo:"US",size:"large",stage:"scale",text:"Calm acquired through specific life-stage targeting (sleep, anxiety) instead of 'wellness for all.'",takeaway:"Target a condition, not a category."},
+    retention:{brand:"Noom",geo:"US",size:"large",stage:"scale",text:"Noom built retention around visible progress tracking and coaching accountability.",takeaway:"Make progress visible within weeks."},
+    positioning:{brand:"Hims & Hers",geo:"US",size:"mid",stage:"growth",text:"Hims positioned on specific conditions for specific people, not on 'holistic health.'",takeaway:"Specific outcomes for specific people."},
+    pricing:{brand:"Headspace",geo:"US",size:"mid",stage:"growth",text:"Headspace priced against the therapist or clinic it replaces, not against free apps.",takeaway:"Price against the paid alternative."},
+    capacity:{brand:"Calm",geo:"US",size:"large",stage:"scale",text:"Calm scaled through asynchronous content and group formats instead of 1:1 delivery.",takeaway:"Async and group formats scale."},
+    channel:{brand:"Noom",geo:"US",size:"large",stage:"scale",text:"Noom matched channel to trust level — community and social proof for a low-trust category.",takeaway:"Match channel to trust level."},
+    product:{brand:"Headspace",geo:"US",size:"mid",stage:"growth",text:"Headspace proved PMF through outcome data and referral rate, not download counts.",takeaway:"Outcomes and referrals prove PMF."}
+  },
+  pet:{
+    conversion:{brand:"The Farmer's Dog",geo:"US",size:"mid",stage:"growth",text:"The Farmer's Dog converted through vet credibility, ingredient transparency, and pet-specific testimonials.",takeaway:"Pet trust comes from credibility and specificity."},
+    cac:{brand:"BarkBox",geo:"US",size:"mid",stage:"growth",text:"BarkBox acquired by targeting pet life stages and breeds, not 'pet owners' broadly.",takeaway:"Target by pet lifecycle, not owner identity."},
+    retention:{brand:"Chewy",geo:"US",size:"large",stage:"scale",text:"Chewy built retention through Autoship aligned to consumption rhythm and lifecycle.",takeaway:"Align cadence to actual usage."},
+    positioning:{brand:"Ollie",geo:"US",size:"small",stage:"growth",text:"Ollie positioned on fresh food for specific health outcomes, not 'premium pet food.'",takeaway:"Specific health outcomes beat 'premium.'"},
+    pricing:{brand:"The Farmer's Dog",geo:"US",size:"mid",stage:"growth",text:"The Farmer's Dog priced against vet bills and specialty food, not supermarket kibble.",takeaway:"Price against the specialty alternative."},
+    capacity:{brand:"Chewy",geo:"US",size:"large",stage:"scale",text:"Chewy scaled through self-serve subscription management, reducing support load.",takeaway:"Self-serve reduces support load."},
+    channel:{brand:"BarkBox",geo:"US",size:"mid",stage:"growth",text:"BarkBox matched channel to community recommendation — pet communities and social proof.",takeaway:"Match channel to trust source."},
+    product:{brand:"Ollie",geo:"US",size:"small",stage:"growth",text:"Ollie proved PMF through subscription retention and owner-reported pet changes.",takeaway:"Owner-reported change proves PMF."}
+  },
+  home:{
+    conversion:{brand:"Article",geo:"US",size:"mid",stage:"growth",text:"Article converted by investing in room-context photography and scale references, solving the visualization problem.",takeaway:"Solve visualization before price."},
+    cac:{brand:"Article",geo:"US",size:"mid",stage:"growth",text:"Article acquired through inspiration-led content and Pinterest discovery instead of generic decor keywords.",takeaway:"Inspiration-led discovery beats keyword competition."},
+    retention:{brand:"Brooklinen",geo:"US",size:"mid",stage:"growth",text:"Brooklinen built complementary product paths and seasonal refresh to create repeat reasons to return.",takeaway:"Create complementary paths for infrequent categories."},
+    positioning:{brand:"Article",geo:"US",size:"mid",stage:"growth",text:"Article positioned on specific material stories and room use cases, not 'minimalist.'",takeaway:"Specific material stories beat generic aesthetics."},
+    pricing:{brand:"Brooklinen",geo:"US",size:"mid",stage:"growth",text:"Brooklinen priced against the design alternative, not mass-market sheets.",takeaway:"Price against the design alternative."},
+    capacity:{brand:"Article",geo:"US",size:"mid",stage:"growth",text:"Article reduced returns through packaging and size-guide design, not more warehouse staff.",takeaway:"Design out the returns."},
+    channel:{brand:"Brooklinen",geo:"US",size:"mid",stage:"growth",text:"Brooklinen used inspiration platforms for context-dependent products and marketplaces for context-independent ones.",takeaway:"Match channel to context dependence."},
+    product:{brand:"Article",geo:"US",size:"mid",stage:"growth",text:"Article proved PMF through return rate and customer photos in their own spaces.",takeaway:"Customer photos prove PMF in home."}
+  },
+  education:{
+    conversion:{brand:"Coursera",geo:"Global",size:"large",stage:"scale",text:"Coursera converted by clarifying time-to-value and outcome for each program, not 'learn anything.'",takeaway:"Clarify the transformation and timeline."},
+    cac:{brand:"Duolingo",geo:"Global",size:"large",stage:"scale",text:"Duolingo acquired through habit-forming product loops and organic virality, not paid ads.",takeaway:"Build habit loops into the product."},
+    retention:{brand:"Cohort-based courses",geo:"Global",size:"small",stage:"growth",text:"Cohort-based programs retain through social accountability and deadlines, unlike self-paced courses.",takeaway:"Social accountability drives completion."},
+    positioning:{brand:"General Assembly",geo:"US",size:"mid",stage:"growth",text:"GA positioned on specific career outcomes with timelines, not 'world-class instructors.'",takeaway:"Specific outcomes with timelines."},
+    pricing:{brand:"Coursera",geo:"Global",size:"large",stage:"scale",text:"Coursera priced against the career outcome and bootcamp alternative, not free content.",takeaway:"Price against the outcome."},
+    capacity:{brand:"Teachable",geo:"US",size:"mid",stage:"growth",text:"Teachable scaled through cohort templates and creator partnerships instead of more instructors.",takeaway:"Templates scale teaching."},
+    channel:{brand:"Duolingo",geo:"Global",size:"large",stage:"scale",text:"Duolingo matched channel to urgency — community and content for low-urgency skills.",takeaway:"Match channel to urgency."},
+    product:{brand:"Coursera",geo:"Global",size:"large",stage:"scale",text:"Coursera proved PMF through completion rate and learner-reported outcomes.",takeaway:"Completion and outcomes prove PMF."}
+  },
+  finance:{
+    conversion:{brand:"Wise",geo:"EU",size:"mid",stage:"growth",text:"Wise converted by making fees and security radically clear, replacing confusion with transparency.",takeaway:"Transparency converts better than price cuts."},
+    cac:{brand:"Revolut",geo:"EU",size:"large",stage:"scale",text:"Revolut acquired through referral and embedded partnerships rather than broad paid social.",takeaway:"Referral and partnerships beat paid."},
+    retention:{brand:"Wise",geo:"EU",size:"mid",stage:"growth",text:"Wise built daily utility into financial routines, making churn structurally costly.",takeaway:"Become part of the routine."},
+    positioning:{brand:"Monzo",geo:"EU",size:"mid",stage:"growth",text:"Monzo positioned on specific financial jobs — budgeting, shared expenses — not 'simple and secure.'",takeaway:"Name the financial job."},
+    pricing:{brand:"Wise",geo:"EU",size:"mid",stage:"growth",text:"Wise priced transparently against hidden bank fees, reframing the comparison.",takeaway:"Reframe the fee comparison."},
+    capacity:{brand:"Stripe",geo:"Global",size:"large",stage:"scale",text:"Stripe scaled compliance through process automation and template legal work.",takeaway:"Automate compliance."},
+    channel:{brand:"Wise",geo:"EU",size:"mid",stage:"growth",text:"Wise matched channel to trust — partnerships and education content in high-trust markets.",takeaway:"Match channel to trust and regulation."},
+    product:{brand:"Stripe",geo:"Global",size:"large",stage:"scale",text:"Stripe proved PMF through activation and meaningful money moved, not sign-ups.",takeaway:"Activation and money moved prove PMF."}
+  },
+  services:{
+    conversion:{brand:"IDEO",geo:"US",size:"large",stage:"mature",text:"IDEO converted by showing relevant past work and scoping exactly what clients get, replacing vague 'full-service' language.",takeaway:"Show relevant work and exact scope."},
+    cac:{brand:"Consulting boutiques",geo:"Global",size:"small",stage:"growth",text:"Niche consultancies acquire through referrals, case studies, and niche positioning instead of broad ads.",takeaway:"Referrals and niche positioning beat ads."},
+    retention:{brand:"Retainer agencies",geo:"Global",size:"mid",stage:"growth",text:"Retainer agencies retain through milestone reporting and visible progress, not relationship charm.",takeaway:"Make progress visible."},
+    positioning:{brand:"Boutique consultancies",geo:"Global",size:"small",stage:"growth",text:"Winning boutiques position on specific problems for specific client types, not 'full-service.'",takeaway:"Specific problems for specific clients."},
+    pricing:{brand:"Value-based consultancies",geo:"Global",size:"mid",stage:"growth",text:"Value-based consultancies price on outcomes and retainer value, not hourly billing.",takeaway:"Price on outcomes, not hours."},
+    capacity:{brand:"Productized services",geo:"Global",size:"small",stage:"growth",text:"Productized service firms scale through clear packages and boundaries, not more hours.",takeaway:"Productize to scale."},
+    channel:{brand:"Thought-leadership firms",geo:"Global",size:"small",stage:"growth",text:"High-trust service firms acquire through thought leadership and referrals.",takeaway:"Thought leadership builds trust."},
+    product:{brand:"Retainer firms",geo:"Global",size:"mid",stage:"growth",text:"Service PMF is proven by referral rate and renewal without renegotiation.",takeaway:"Referrals and renewals prove PMF."}
+  }
+};
+
+function generateSteps(industry, model, pain, stage, size, brandName) {
+  const stageContext = {
+    idea:"You're pre-launch, so speed of learning matters more than polish.",
+    early:"You have early traction, so the goal is to find the repeatable engine before scaling spend.",
+    growth:"You're in growth, so the goal is to fix the leaky bucket before pouring more water in.",
+    scale:"You're scaling, so the goal is to systematize what works and cut what doesn't.",
+    mature:"You're mature, so the goal is to defend the core while opening the next S-curve."
+  }[stage] || "Your stage shapes how aggressively you can act.";
+  const sizeContext = {
+    solo:"As a solo founder, every hour is a strategic allocation — protect focus ruthlessly.",
+    small:"With a small team, sequencing matters more than breadth — do one thing fully before the next.",
+    mid:"With a mid-size team, alignment and ownership clarity matter more than raw effort.",
+    large:"With a large team, the risk is coordination cost — simplify before adding process."
+  }[size] || "";
+
+  const base = {
+    conversion:[
+      {text:`Audit the funnel for ${brandName} end-to-end. Identify the single step with the highest drop-off — in ${industry}, it's usually trust or clarity, not price.`,today:"Open your analytics and write down the conversion rate at each step. Circle the lowest one."},
+      {text:`Interview 5 people who abandoned at that step. Ask what almost stopped them — not what they liked. In ${industry}, the answer is often a missing proof signal.`,today:"Send 5 DMs or emails to recent non-buyers. One question: 'What almost stopped you?'"},
+      {text:`Fix one thing at the bottleneck — a headline, a trust signal, a proof element. Not a full redesign. ${stageContext}`,today:"Write 3 alternative versions of your product page headline. Pick the clearest one."}
+    ],
+    cac:[
+      {text:`Break down CAC by channel for ${brandName}. In ${industry}, one channel is usually subsidizing another without anyone noticing.`,today:"List every acquisition channel. Write the estimated CAC for each. Circle the highest."},
+      {text:`Shift 20% of your worst-channel budget to your best-performing organic or referral source. Test for 2 weeks. ${sizeContext}`,today:"Pause one low-performing ad set. Reallocate that budget to a referral incentive."},
+      {text:`Build one owned channel (email, community, SMS) that reduces dependence on paid. In ${industry}, owned channels compound; paid ones don't.`,today:"Add a simple email capture to your top 3 pages if you don't have one."}
+    ],
+    retention:[
+      {text:`Map the first 90 days of your ${brandName} customer journey. Identify where the habit should form — in ${industry}, it's usually a specific repeat moment, not a generic 'come back.'`,today:"Write down the natural repeat moment for your product (daily, weekly, seasonal). Is your messaging aligned to it?"},
+      {text:`Design one reason to return within that window — a routine, a refill, a new use case. ${stageContext}`,today:"Send a personal email to 10 recent customers asking how they use the product. Look for a pattern."},
+      {text:`Measure repeat rate at 30/60/90 days. In ${industry}, a 30-day repeat under 20% usually means the habit slot isn't real yet.`,today:"Set up a simple cohort report or spreadsheet to track repeat rate starting this week."}
+    ],
+    positioning:[
+      {text:`Write down who ${brandName} is *not* for. In ${industry}, clarity about exclusion is what makes positioning sharp.`,today:"Write one sentence: 'We are for X, not for Y.' Share it with a peer for feedback."},
+      {text:`Interview 5 best customers about the alternative they almost chose. The comparison reveals your real position.`,today:"Ask 5 customers: 'What did you consider before us?' Write down the exact words they use."},
+      {text:`Rebuild your homepage headline around that comparison. ${stageContext}`,today:"Rewrite your homepage headline to name the alternative you replace. Test it for a week."}
+    ],
+    pricing:[
+      {text:`List the actual alternatives your ${brandName} customer compares you to — not competitors, alternatives. In ${industry}, the comparison set is usually wrong.`,today:"Write down the 3 alternatives your customer considers. Are you priced against the right one?"},
+      {text:`Reframe the comparison in your messaging. Price feels wrong when the comparison is wrong.`,today:"Add one line to your product page that reframes the comparison (e.g., 'costs less than X per use')."},
+      {text:`Test one price anchor or bundle. ${sizeContext}`,today:"Create one bundle or anchor option and show it to 5 customers for reaction."}
+    ],
+    capacity:[
+      {text:`List every recurring task for ${brandName}. Mark each as: only-I-can-do, someone-else-could, or stop-doing. In ${industry}, SKU or scope proliferation is often the hidden cost.`,today:"Spend 15 minutes listing last week's tasks. Mark one to delegate or drop."},
+      {text:`Automate or template the highest-frequency repeatable task. ${sizeContext}`,today:"Identify one task you did more than 3 times last week. Write a simple checklist for it."},
+      {text:`Set one 'no' boundary. Every yes to a low-value request is a no to high-value work. ${stageContext}`,today:"Decline or defer one request today that doesn't serve your priority."}
+    ],
+    channel:[
+      {text:`Map how your ${brandName} customer actually discovers products like yours — in ${industry}, it's often not where you're spending.`,today:"Ask 5 recent customers: 'How did you first hear about us?' Write down the actual answers."},
+      {text:`Double down on the one channel that matches discovery behavior. Cut or pause the one that doesn't.`,today:"Pause one channel for 2 weeks. Reallocate that time or budget to the discovery channel."},
+      {text:`Build one repeatable content or partnership motion in that channel. ${stageContext}`,today:"Write down one weekly content or partnership action you can commit to for 8 weeks."}
+    ],
+    product:[
+      {text:`Define the specific job your ${brandName} product does for a specific customer. In ${industry}, PMF is proven by repeat and referral, not by feature usage.`,today:"Write one sentence: 'Our product helps [specific person] do [specific job] better.'"},
+      {text:`Run the 'very disappointed' test with 10 customers. If fewer than 40% would be very disappointed without it, PMF isn't there yet.`,today:"Send a 2-question survey to 10 customers: 'How disappointed would you be if this disappeared?'"},
+      {text:`Find the one segment where the job is most acute, and serve only them for 90 days. ${sizeContext}`,today:"Identify the 5 customers who use it most. What do they have in common?"}
+    ]
+  };
+  const steps = base[pain] || base.conversion;
+  return steps.map(s => ({
+    text: s.text.replace(/\{brandName\}/g, brandName).replace(/\{industry\}/g, industry),
+    today: s.today
+  }));
+}
+
+function getDataPoints(pain, industry) {
+  const byPain = {
+    conversion:[
+      {title:"Trust beats price",desc:"In "+industry+", conversion lifts more from proof (reviews, fit, credentials) than from discounting. Most brands over-discount and under-prove."},
+      {title:"The 3-second clarity rule",desc:"Visitors decide whether to stay within 3 seconds. If the value proposition isn't clear above the fold, no amount of traffic fixes conversion."},
+      {title:"Friction audit",desc:"Every extra form field, click, or unclear step reduces conversion. The highest-ROI fix is usually removing friction, not adding persuasion."}
+    ],
+    cac:[
+      {title:"Owned vs. paid",desc:"Owned channels (email, community) compound; paid channels don't. Brands that shift 20% of paid budget to owned see CAC fall within 2 quarters."},
+      {title:"Referral economics",desc:"Referred customers acquire at lower cost and retain longer. A simple referral incentive often outperforms a new ad channel."},
+      {title:"Channel concentration risk",desc:"If one channel drives >50% of acquisition, you're exposed to algorithm or pricing changes. Diversify before you're forced to."}
+    ],
+    retention:[
+      {title:"5–7x rule",desc:"Retaining a customer costs 5–7x less than acquiring one. Yet most brands over-index on top-of-funnel."},
+      {title:"Habit window",desc:"The first 30 days determine whether a repeat habit forms. Onboarding and first-use experience matter more than loyalty programs."},
+      {title:"Cohort truth",desc:"Blended retention hides problems. Cohort analysis by acquisition month reveals whether retention is improving or quietly decaying."}
+    ],
+    positioning:[
+      {title:"Exclusion sharpens",desc:"Clear positioning always names who it's *not* for. Trying to appeal to everyone is the fastest way to appeal to no one."},
+      {title:"Comparison set",desc:"Customers compare you to alternatives, not competitors. Naming the right alternative reframes the entire decision."},
+      {title:"Language fit",desc:"Winning brands use the customer's exact words, not industry jargon. Interview 5 customers and listen for the phrases they repeat."}
+    ],
+    pricing:[
+      {title:"Comparison anchor",desc:"Price feels wrong when the comparison is wrong. Reframe against the alternative you replace, not against a cheaper substitute."},
+      {title:"Value metric",desc:"Align your pricing metric (seat, usage, outcome) with the value the customer receives. Misalignment creates friction and churn."},
+      {title:"Transparency premium",desc:"In many categories, transparent pricing increases conversion more than lowering price. Confusion is a bigger cost than cost."}
+    ],
+    capacity:[
+      {title:"SKU/scope pruning",desc:"Every additional SKU or custom scope multiplies hidden cost (photography, copy, support, inventory). Pruning often beats hiring."},
+      {title:"Templates scale",desc:"Repeatable tasks should be templated or automated. One well-designed template can save hours per week."},
+      {title:"Boundary design",desc:"Capacity problems are often boundary problems. Clear 'what we don't do' protects the work that matters."}
+    ],
+    channel:[
+      {title:"Discovery match",desc:"The right channel is the one where your customer already discovers products like yours — not the one with the lowest CPM."},
+      {title:"Content compounding",desc:"One repeatable content motion beats sporadic virality. Consistency compounds; spikes don't."},
+      {title:"Partnership leverage",desc:"A single well-chosen partnership can outperform months of paid spend by borrowing trust."}
+    ],
+    product:[
+      {title:"Repeat + referral",desc:"PMF is proven by repeat purchase and referral rate, not by feature usage or sign-ups."},
+      {title:"Very disappointed test",desc:"If fewer than 40% of users would be 'very disappointed' without your product, PMF isn't there yet."},
+      {title:"Acute segment",desc:"PMF usually starts in one acute segment. Serving everyone dilutes the signal."}
+    ]
+  };
+  return byPain[pain] || byPain.conversion;
+}
+
+function getReportRecs(pain, stage) {
+  const byPain = {
+    conversion:[
+      {type:"📖 Book",title:"Building a StoryBrand",meta:"Donald Miller · 2017",why:"For clarifying your message so customers instantly understand the value — the root fix for most conversion problems."},
+      {type:"📖 Book",title:"Don't Make Me Think",meta:"Steve Krug · 2000",why:"For removing friction from every step of the customer journey. Conversion is often a clarity problem."},
+      {type:"🎧 Podcast",title:"Lenny's Podcast",meta:"Ongoing",why:"Tactical episodes on activation, onboarding, and conversion from operators at top product companies."}
+    ],
+    cac:[
+      {type:"📖 Book",title:"Traction",meta:"Gabriel Weinberg & Justin Mares · 2015",why:"For systematically testing acquisition channels instead of guessing where to spend."},
+      {type:"📖 Book",title:"Hooked",meta:"Nir Eyal · 2014",why:"For building product loops that reduce dependence on paid acquisition."},
+      {type:"🎧 Podcast",title:"The Bootstrapped Founder",meta:"Ongoing",why:"Practical episodes on organic growth and CAC reduction for small teams."}
+    ],
+    retention:[
+      {type:"📖 Book",title:"The Power of Habit",meta:"Charles Duhigg · 2012",why:"For understanding how repeat behavior forms — the foundation of retention."},
+      {type:"📖 Book",title:"Hooked",meta:"Nir Eyal · 2014",why:"For designing products that create a recurring reason to return."},
+      {type:"🎧 Podcast",title:"Subvert",meta:"Ongoing",why:"Deep dives into subscription retention and churn reduction."}
+    ],
+    positioning:[
+      {type:"📖 Book",title:"Obviously Awesome",meta:"April Dunford · 2019",why:"The clearest guide to positioning — how to name the alternative and own a specific place in the customer's mind."},
+      {type:"📖 Book",title:"This Is Marketing",meta:"Seth Godin · 2018",why:"For thinking about who you serve and who you don't — the heart of sharp positioning."},
+      {type:"🎧 Podcast",title:"Positioning with April Dunford",meta:"Ongoing",why:"Direct, practical episodes on positioning for B2B and consumer brands."}
+    ],
+    pricing:[
+      {type:"📖 Book",title:"Monetizing Innovation",meta:"Madhavan Ramanujam & Georg Tacke · 2016",why:"For pricing based on value and willingness to pay, not cost-plus guessing."},
+      {type:"📖 Book",title:"The Psychology of Price",meta:"Leigh Caldwell · 2012",why:"For understanding how customers actually evaluate price and comparison."},
+      {type:"🎧 Podcast",title:"The Price Whisperer",meta:"Ongoing",why:"Practical pricing strategy for founders and small teams."}
+    ],
+    capacity:[
+      {type:"📖 Book",title:"Essentialism",meta:"Greg McKeown · 2014",why:"For protecting focus and saying no to low-value work — the core capacity fix."},
+      {type:"📖 Book",title:"Work the System",meta:"Sam Carpenter · 2011",why:"For turning recurring tasks into documented systems so the business doesn't depend on you."},
+      {type:"🎧 Podcast",title:"The Tim Ferriss Show",meta:"Ongoing",why:"Tactics and tools for doing more with less, from operators and founders."}
+    ],
+    channel:[
+      {type:"📖 Book",title:"Traction",meta:"Gabriel Weinberg & Justin Mares · 2015",why:"The definitive guide to choosing and testing acquisition channels systematically."},
+      {type:"📖 Book",title:"Contagious",meta:"Jonah Berger · 2013",why:"For understanding why things get shared — the foundation of organic channel growth."},
+      {type:"🎧 Podcast",title:"Marketing School",meta:"Ongoing",why:"Short, tactical episodes on channel strategy and content compounding."}
+    ],
+    product:[
+      {type:"📖 Book",title:"The Mom Test",meta:"Rob Fitzpatrick · 2013",why:"For learning what customers actually need without leading them — the fastest way to test PMF."},
+      {type:"📖 Book",title:"Deploy Empathy",meta:"Michele Hansen · 2021",why:"For conducting customer interviews that reveal whether the product earns a real place in their life."},
+      {type:"🎧 Podcast",title:"Lenny's Podcast",meta:"Ongoing",why:"PMF stories and frameworks from operators who've been through it."}
+    ]
+  };
+  return byPain[pain] || byPain.conversion;
+}
+
+/* ============================================================
+   Shelf Books
+============================================================ */
+const shelfBooksRow1 = [
+  {title:"The Hard Thing About Hard Things",author:"Ben Horowitz",cover:"https://covers.openlibrary.org/b/isbn/9780062273208-L.jpg",link:"https://www.harpercollins.com/products/the-hard-thing-about-hard-things-ben-horowitz"},
+  {title:"Zero to One",author:"Peter Thiel",cover:"https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg",link:"https://www.penguinrandomhouse.com/books/234216/zero-to-one-by-peter-thiel/"},
+  {title:"The Lean Startup",author:"Eric Ries",cover:"https://covers.openlibrary.org/b/isbn/9780307887894-L.jpg",link:"https://theleanstartup.com/"},
+  {title:"Good to Great",author:"Jim Collins",cover:"https://covers.openlibrary.org/b/isbn/9780066620992-L.jpg",link:"https://www.jimcollins.com/books/good-to-great.html"},
+  {title:"Built to Last",author:"Jim Collins & Jerry Porras",cover:"https://covers.openlibrary.org/b/isbn/9780060516406-L.jpg",link:"https://www.jimcollins.com/books/built-to-last.html"},
+  {title:"The Innovator's Dilemma",author:"Clayton Christensen",cover:"https://covers.openlibrary.org/b/isbn/9780875845852-L.jpg",link:"https://www.hbs.edu/faculty/Pages/item.aspx?num=10590"}
+];
+const shelfBooksRow2 = [
+  {title:"Thinking, Fast and Slow",author:"Daniel Kahneman",cover:"https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg",link:"https://us.macmillan.com/books/9780374533557/thinkingfastandslow"},
+  {title:"Sapiens",author:"Yuval Noah Harari",cover:"https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",link:"https://www.ynharari.com/book/sapiens/"},
+  {title:"Foundation",author:"Isaac Asimov",cover:"https://covers.openlibrary.org/b/isbn/9780553293357-L.jpg",link:"https://www.penguinrandomhouse.com/books/34627/foundation-by-isaac-asimov/"},
+  {title:"Deep Work",author:"Cal Newport",cover:"https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",link:"https://calnewport.com/books/deep-work/"},
+  {title:"Creativity, Inc.",author:"Ed Catmull",cover:"https://covers.openlibrary.org/b/isbn/9780812993011-L.jpg",link:"https://www.penguinrandomhouse.com/books/222170/creativity-inc-by-ed-catmull/"},
+  {title:"The Almanack of Naval Ravikant",author:"Eric Jorgenson",cover:"https://covers.openlibrary.org/b/isbn/9781544514215-L.jpg",link:"https://www.navalmanack.com/"}
+];
+
+function renderShelf(rowId, books) {
+  const row = document.getElementById(rowId);
+  if (!row) return;
+  row.innerHTML = books.map(b => `
+    <a class="book" href="${b.link}" target="_blank" rel="noopener" title="${b.title} — ${b.author}">
+      <div class="book-cover">
+        <img src="${b.cover}" alt="${b.title} cover" loading="lazy"
+             onerror="this.onerror=null;this.src='https://covers.openlibrary.org/b/isbn/9780062273208-M.jpg';" />
+      </div>
+      <div class="book-title">${b.title}</div>
+    </a>
+  `).join("");
+}
+renderShelf("shelfRow1", shelfBooksRow1);
+renderShelf("shelfRow2", shelfBooksRow2);
+
+/* ============================================================
+   DOM
+============================================================ */
+const brandInput=document.getElementById("brandInput");
+const charCount=document.getElementById("charCount");
+const industrySelect=document.getElementById("industrySelect");
+const modelSelect=document.getElementById("modelSelect");
+const stageSelect=document.getElementById("stageSelect");
+const sizeSelect=document.getElementById("sizeSelect");
+const geoSelect=document.getElementById("geoSelect");
+const painSelect=document.getElementById("painSelect");
+const painDetailInput=document.getElementById("painDetailInput");
+const mbtiSelect=document.getElementById("mbtiSelect");
+const generateBtn=document.getElementById("generateBtn");
+const reportArea=document.getElementById("reportArea");
+const reportBrandName=document.getElementById("reportBrandName");
+const reportId=document.getElementById("reportId");
+const reportDate=document.getElementById("reportDate");
+const reportProfileTag=document.getElementById("reportProfileTag");
+const diagnosisText=document.getElementById("diagnosisText");
+const analogCaseText=document.getElementById("analogCaseText");
+const analogMatchNote=document.getElementById("analogMatchNote");
+const actionList=document.getElementById("actionList");
+const todayActionText=document.getElementById("todayActionText");
+const dataPointsGrid=document.getElementById("dataPointsGrid");
+const reportRecs=document.getElementById("reportRecs");
+const mbtiPlaceholder=document.getElementById("mbtiPlaceholder");
+const mbtiResult=document.getElementById("mbtiResult");
+const tarotCard=document.getElementById("tarotCard");
+const tarotName=document.getElementById("tarotName");
+const tarotSymbol=document.getElementById("tarotSymbol");
+const tarotMeanings=document.getElementById("tarotMeanings");
+const tarotMeaningText=document.getElementById("tarotMeaningText");
+
+/* ============================================================
+   Char count & example tags
+============================================================ */
+brandInput.addEventListener("input",()=>{charCount.textContent=brandInput.value.length});
+document.querySelectorAll(".example-tag").forEach(tag=>{
+  tag.addEventListener("click",()=>{
+    brandInput.value=tag.textContent;
+    charCount.textContent=brandInput.value.length;
+    brandInput.focus();
+  });
+});
+
+/* ============================================================
+   Generate Blueprint
+============================================================ */
+generateBtn.addEventListener("click",()=>{
+  const brand=brandInput.value.trim();
+  const industry=industrySelect.value;
+  const model=modelSelect.value;
+  const stage=stageSelect.value;
+  const size=sizeSelect.value;
+  const geo=geoSelect.value;
+  const pain=painSelect.value;
+  const painDetail=painDetailInput.value.trim();
+  const mbti=mbtiSelect.value;
+
+  let firstMissing=null;
+  if(!brand) firstMissing=brandInput;
+  else if(!industry) firstMissing=industrySelect;
+  else if(!model) firstMissing=modelSelect;
+  else if(!stage) firstMissing=stageSelect;
+  else if(!pain) firstMissing=painSelect;
+  else if(!painDetail) firstMissing=painDetailInput;
+
+  if(firstMissing){
+    firstMissing.focus();
+    firstMissing.style.borderColor="#d98a8a";
+    setTimeout(()=>firstMissing.style.borderColor="",1500);
+    return;
+  }
+
+  state.brand=brand;state.mbti=mbti;
+  state.formData={industry,model,stage,size,geo,pain,painDetail};
+
+  reportBrandName.textContent=brand;
+  const today=new Date();
+  const y=today.getFullYear();
+  const m=String(today.getMonth()+1).padStart(2,"0");
+  const d=String(today.getDate()).padStart(2,"0");
+  reportId.textContent=`Lumi-${y}-${m}-${d}`;
+  reportDate.textContent=`${y}.${m}.${d}`;
+  reportProfileTag.textContent=`${industry} · ${model} · ${stage} · ${pain}`;
+
+  const industryDiag = diagnoses[industry] || diagnoses.fashion;
+  const diagText = industryDiag[pain] || industryDiag.conversion;
+  diagnosisText.innerHTML=
+    `<strong>You said:</strong> "${painDetail}"<br><br>`+
+    `<strong>Diagnosis for a ${industry} ${model} at ${stage} stage:</strong> ${diagText}`;
+
+  const industryCases = analogousCases[industry] || analogousCases.fashion;
+  const analog = industryCases[pain] || industryCases.conversion;
+  analogCaseText.innerHTML=
+    `<strong>${analog.brand}</strong> (${analog.geo} · ${analog.size} · ${analog.stage}) — ${analog.text}`+
+    `<br><br><strong>Takeaway:</strong> ${analog.takeaway}`;
+  analogMatchNote.textContent=
+    `Matched on: ${industry} industry · ${pain} pain · ${analog.geo} market · ${analog.size} team · ${analog.stage} stage. `+
+    `Not a perfect mirror — but a close enough analogy to extract the underlying logic.`;
+
+  const steps = generateSteps(industry, model, pain, stage, size, brand);
+  actionList.innerHTML=steps.map(s=>
+    `<li>${s.text}<br><span class="action-today">→ Today: ${s.today}</span></li>`
+  ).join("");
+
+  todayActionText.textContent=steps[0].today+
+    " The goal isn't to solve everything today — it's to break inertia and create one data point that makes tomorrow's decision clearer.";
+
+  const dataPoints = getDataPoints(pain, industry);
+  dataPointsGrid.innerHTML=dataPoints.map(dp=>
+    `<div class="intel-item"><div class="intel-name">${dp.title}</div><div class="intel-desc">${dp.desc}</div></div>`
+  ).join("");
+
+  const recs = getReportRecs(pain, stage);
+  reportRecs.innerHTML=recs.map(r=>
+    `<div class="rec-card">
+      <div class="rec-type">${r.type}</div>
+      <div class="rec-title">${r.title}</div>
+      <div class="rec-meta">${r.meta}</div>
+      <div class="rec-why">${r.why}</div>
+    </div>`
+  ).join("");
+
+  if(mbti&&mbtiInsights[mbti]){
+    mbtiPlaceholder.style.display="none";
+    mbtiResult.classList.add("visible");
+    mbtiResult.innerHTML=`<strong>${mbti}</strong> — ${mbtiInsights[mbti]}`;
+  }else{
+    mbtiPlaceholder.style.display="block";
+    mbtiResult.classList.remove("visible");
+  }
+
+  tarotCard.classList.remove("flipped");
+  tarotMeanings.classList.remove("visible");
+  state.tarotDrawn=false;
+
+  reportArea.classList.add("visible");
+  reportArea.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ============================================================
+   Tarot
+============================================================ */
+tarotCard.addEventListener("click",()=>{
+  if(state.tarotDrawn)return;
+  const card=tarotDeck[Math.floor(Math.random()*tarotDeck.length)];
+  tarotSymbol.textContent=card.symbol;
+  tarotName.textContent=card.name;
+  tarotMeaningText.textContent=card.meaning;
+  tarotCard.classList.add("flipped");
+  tarotMeanings.classList.add("visible");
+  state.tarotDrawn=true;
+});
+
+/* ============================================================
+   Enter key
+============================================================ */
+brandInput.addEventListener("keydown",e=>{if(e.key==="Enter")generateBtn.click()});
+painDetailInput.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();generateBtn.click()}
+});
+
+/* ============================================================
+   Magazine cover click → scroll to rack
+============================================================ */
+document.getElementById("magazineCover").addEventListener("click",()=>{
+  const rack=document.querySelector("#magazineCover + .card");
+  if(rack) rack.scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+</body>
+</html>
